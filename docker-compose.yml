@@ -1,0 +1,25 @@
+services:
+  glue-iceberg:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: glue_local
+    ports:
+      - "8888:8888"     # Jupyter Notebook
+      - "4096:4096"     # opencode server
+      - "4040:4040"     # Spark UI
+    volumes:
+      - /Users/heenashaikh/.aws:/home/hadoop/.aws
+      - /Users/heenashaikh/Documents/Vel Handson/spark-development/jupyter_workspace:/home/hadoop/workspace/jupyter_workspace
+      - /Users/heenashaikh/.config/opencode:/home/hadoop/.config/opencode:ro
+    environment:
+      - AWS_PROFILE=default
+      # opencode configuration
+      - OPENCODE_SERVER_PORT=4096
+      - OPENCODE_SERVER_HOSTNAME=0.0.0.0
+      # opencode exposes an OpenAI-compatible API
+      - OPENAI_BASE_URL=http://localhost:4096/v1
+      # Set your LLM provider API key here or via .env file
+      # - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      # - OPENAI_API_KEY=${OPENAI_API_KEY}
+    command: /home/hadoop/start.sh

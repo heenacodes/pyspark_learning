@@ -1,0 +1,19 @@
+venv/
+.env
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+.Trash-10000/
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+*.logjupyter_workspace/day08/5m-Sales-Records.csv
+jupyter_workspace/day08/5m-Sales-Records.csv
+*.csv
